@@ -1,11 +1,14 @@
-import json
+
 from django.shortcuts import render, redirect
-from .forms import CardForm
-from .models import Card
-from django.shortcuts import render
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from main.user_service import UserService
+
+from .forms import CardForm
+from .models import Card
+from .user_service import UserService
+from .product import Product
+
+from shop.models.product_model import ProductModel
 
 
 cards = [
@@ -24,35 +27,35 @@ cards = [
     {
         'image': 'main/images/dj3.jpg',
         'title': 'human&django',
-        'text': 'Someone talking about django',
+        'text': 'Someone talking about Django',
         'button': 'Go somewhere'
     }
 ]
 
 
-
+# Головна сторінка з товарами
 def home(request):
+    products = ProductModel.get_all_products()
+
     db_cards = Card.objects.all().prefetch_related('tags')
 
-    visits = request.COOKIES.get('visits')
-
-    if visits is None:
-        message = 'Вітаємо! Це ваш перший візит'
-        visits = 1
-    else:
-        visits = int(visits)
-        message = f'Ви вже відвідували сайт {visits} разів.'
-        visits += 1
-
-    response = render(request, 'main/index.html', {
+    return render(request, 'main/index.html', {
+        'products': products,
         'cards': cards,
-        'db_cards': db_cards,
-        'visit_message': message
+        'db_cards': db_cards
     })
 
-    response.set_cookie('visits', visits, max_age=60 * 60 * 24 * 365)
 
-    return response
+# Сторінка конкретного товару
+def product_detail(request, product_id):
+    product = ProductModel.get_product_by_id(product_id)
+
+    if product is None:
+        return render(request, 'main/not_found.html')
+
+    return render(request, 'main/product_detail.html', {
+        'product': product
+    })
 
 
 def about(request):
@@ -64,7 +67,9 @@ def search(request):
 
     for card in cards:
         if card['title'].lower() == title.lower():
-            return render(request, 'main/search.html', {'card': card})
+            return render(request, 'main/search.html', {
+                'card': card
+            })
 
     return render(request, 'main/not_found.html')
 
@@ -73,10 +78,11 @@ def register(request):
     if request.method == 'GET':
         return render(request, 'main/register.html')
 
-    return JsonResponse({'error': 'Method not allowed'}, status=405)
+    return JsonResponse(
+        {'error': 'Method not allowed'},
+        status=405
+    )
 
-
-@require_POST
 
 @require_POST
 def register_data(request):
@@ -116,6 +122,8 @@ def register_data(request):
             'success': False,
             'message': str(e)
         }, status=400)
+
+
 def create_card(request):
     if request.method == 'POST':
         form = CardForm(request.POST)

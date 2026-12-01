@@ -2,13 +2,61 @@
 {% extends 'main/layout.html' %}
 
 {% block title %}
-Main Page
+Інтернет-магазин
 {% endblock %}
 
 {% block text %}
-<h2>{{ visit_message }}</h2>
+нашого магазину
+{% endblock %}
 
-<h1>Головна сторінка</h1>
+{% block content %}
 
-на головній
+<h2 class="mb-4">Наші товари</h2>
+
+<div class="row g-4">
+
+    {% for product in products %}
+
+    <div class="col-md-4 col-lg-3">
+
+        <div class="card shadow-sm h-100">
+
+            <img src="{{ product.image }}"
+                 class="card-img-top"
+                 alt="{{ product.title }}"
+                 style="height: 200px; object-fit: contain; padding: 10px;">
+
+            <div class="card-body d-flex flex-column">
+
+                <h5 class="card-title">
+                    {{ product.title }}
+                </h5>
+
+                <p class="text-warning mb-2">
+                    ★ {{ product.rating }}
+                </p>
+
+                <h5 class="text-primary">
+                    {{ product.price }} грн
+                </h5>
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="btn btn-primary mt-auto">
+                    Переглянути товар
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <p>Товарів поки немає.</p>
+
+    {% endfor %}
+
+</div>
+
 {% endblock %}
