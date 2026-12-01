@@ -1,15 +1,90 @@
-
 {% extends 'main/layout.html' %}
 
 {% block title %}
-Інтернет-магазин
+Головна — Київ
+{% endblock %}
+
+{% block heading %}
+Ласкаво просимо до Києва!
 {% endblock %}
 
 {% block text %}
-нашого магазину
+Київ — столиця України, місто з багатовіковою історією,
+культурою та архітектурою.
 {% endblock %}
 
 {% block content %}
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h4>Про місто</h4>
+
+                <p>
+                    Київ — найбільше місто України та її столиця.
+                    Він розташований на берегах річки Дніпро.
+                    Місто відоме своєю історією, архітектурою,
+                    парками та культурними пам'ятками.
+                </p>
+
+                <a href="{% url 'facts' %}" class="btn btn-primary">
+                    Цікаві факти
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+
+                <h4>Історія Києва</h4>
+
+                <p>
+                    Історія Києва налічує багато століть.
+                    Місто було важливим центром Київської Русі
+                    та залишається культурним центром України.
+                </p>
+
+                <a href="{% url 'history' %}" class="btn btn-primary">
+                    Дізнатися більше
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<h2 class="mb-4">Розділи сайту</h2>
+
+<div class="row g-3 mb-5">
+
+    <div class="col-md-4">
+        <a href="{% url 'news' %}" class="btn btn-outline-primary w-100">
+            Новини міста
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'management' %}" class="btn btn-outline-primary w-100">
+            Керівництво міста
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a href="{% url 'contacts' %}" class="btn btn-outline-primary w-100">
+            Контактні телефони
+        </a>
+    </div>
+
+</div>
+
 
 <h2 class="mb-4">Наші товари</h2>
 
@@ -58,5 +133,42 @@
     {% endfor %}
 
 </div>
+
+
+{% if db_cards %}
+
+<h2 class="mt-5 mb-4">Додаткові картки</h2>
+
+<div class="row g-4">
+
+    {% for card in db_cards %}
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <div class="card-body">
+
+                <h4>{{ card.title }}</h4>
+
+                <p>{{ card.description }}</p>
+
+                {% for tag in card.tags.all %}
+                    <span class="badge bg-secondary">
+                        {{ tag.name }}
+                    </span>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
 
 {% endblock %}

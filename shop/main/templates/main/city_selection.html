@@ -1,0 +1,52 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock %}
+
+{% block heading %}
+{{ heading }}
+{% endblock %}
+
+{% block text %}
+{{ description }}
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">{{ heading }}</h3>
+
+        {% if items %}
+
+        <ul class="list-group list-group-flush">
+
+            {% for item in items %}
+
+            <li class="list-group-item">
+                {{ item }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<div class="mt-4">
+
+    <a href="{% url 'home' %}" class="btn btn-primary">
+        На головну
+    </a>
+
+</div>
+
+{% endblock %}

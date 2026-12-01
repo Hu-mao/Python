@@ -1,26 +1,38 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="uk">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{% endblock %}</title>
+
+    <title>{% block title %}Київ{% endblock %}</title>
 
     <link href="{% static 'main/css/bootstrap.min.css' %}" rel="stylesheet">
 </head>
+
 <body class="bg-light">
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="{% url 'home' %}">Мій сайт</a>
 
-        <button class="navbar-toggler" type="button"
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            Київ — моє місто
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
                 data-bs-toggle="collapse"
                 data-bs-target="#navbarContent">
+
             <span class="navbar-toggler-icon"></span>
+
         </button>
 
         <div class="collapse navbar-collapse" id="navbarContent">
+
             <ul class="navbar-nav ms-auto">
 
                 <li class="nav-item">
@@ -30,9 +42,65 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'about' %}">
-                        Про нас
+                    <a class="nav-link" href="{% url 'news' %}">
+                        Новини
                     </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'management' %}">
+                        Керівництво
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'facts' %}">
+                        Факти
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contacts' %}">
+                        Контакти
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+
+                    <a class="nav-link dropdown-toggle"
+                       href="#"
+                       role="button"
+                       data-bs-toggle="dropdown">
+
+                        Історія
+
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'history' %}">
+                                Історія міста
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'history_people' %}">
+                                Відомі мешканці
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item"
+                               href="{% url 'history_photos' %}">
+                                Фотографії
+                            </a>
+                        </li>
+
+                    </ul>
+
                 </li>
 
                 <li class="nav-item">
@@ -41,105 +109,52 @@
                     </a>
                 </li>
 
-                <li class="nav-item">
-                    <a class="nav-link" href="{% url 'create_card' %}">
-                        Додати картку
-                    </a>
-                </li>
-
             </ul>
 
-            <form action="{% url 'search' %}" method="get"
-                  class="d-flex ms-3">
-                <input class="form-control me-2"
-                       type="search"
-                       name="title"
-                       placeholder="Пошук за назвою"
-                       required>
-
-                <button class="btn btn-primary" type="submit">
-                    Пошук
-                </button>
-            </form>
         </div>
+
     </div>
+
 </nav>
+
 
 <main class="container mt-4">
 
-    <div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="p-4 mb-4 bg-white rounded-3 shadow-sm">
+
         <h1 class="display-5 fw-bold">
-            Вітаємо {% block text %}{% endblock %}
+            {% block heading %}Київ{% endblock %}
         </h1>
 
         <p class="fs-5 text-muted">
-            Це проста сторінка, створена за допомогою Bootstrap 5.
+            {% block text %}
+            Інформаційний сайт про столицю України.
+            {% endblock %}
         </p>
 
-        <button class="btn btn-primary">Детальніше</button>
     </div>
 
     {% block content %}
-    <div class="row g-4">
-
-        {% for card in cards %}
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-
-                <img src="{% static card.image %}"
-                     class="card-img-top"
-                     alt="{{ card.title }}">
-
-                <div class="card-body">
-                    <h4 class="card-title">{{ card.title }}</h4>
-
-                    <p class="card-text">{{ card.text }}</p>
-
-                    <a href="#" class="btn btn-primary">
-                        {{ card.button }}
-                    </a>
-                </div>
-
-            </div>
-        </div>
-        {% endfor %}
-
-        {% for card in db_cards %}
-        <div class="col-md-4">
-            <div class="card shadow-sm h-100">
-                <div class="card-body">
-
-                    <h4 class="card-title">{{ card.title }}</h4>
-
-                    <p class="card-text">
-                        {{ card.description }}
-                    </p>
-
-                    {% for tag in card.tags.all %}
-                        <span class="badge bg-secondary">
-                            {{ tag.name }}
-                        </span>
-                    {% endfor %}
-
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-
-    </div>
     {% endblock %}
 
 </main>
 
+
 <footer class="bg-dark text-white text-center py-3 mt-5">
+
     <div class="container">
+
         <p class="mb-0">
-            © 2026 Мій сайт. Усі права захищені.
+            © 2026 Київ — моє місто
         </p>
+
     </div>
+
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
 
 </body>
 </html>

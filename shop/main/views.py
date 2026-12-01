@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
@@ -6,9 +5,7 @@ from django.views.decorators.http import require_POST
 from .forms import CardForm
 from .models import Card
 from .user_service import UserService
-from .product import Product
-
-from shop.models.product_model import ProductModel
+from .product_model import ProductModel
 
 
 cards = [
@@ -33,10 +30,9 @@ cards = [
 ]
 
 
-# Головна сторінка з товарами
+# Головна сторінка
 def home(request):
     products = ProductModel.get_all_products()
-
     db_cards = Card.objects.all().prefetch_related('tags')
 
     return render(request, 'main/index.html', {
@@ -44,6 +40,114 @@ def home(request):
         'cards': cards,
         'db_cards': db_cards
     })
+
+
+# Новини міста
+def news(request):
+    return render(request, 'main/city_section.html', {
+        'title': 'Новини міста',
+        'heading': 'Останні новини Києва',
+        'description': 'Актуальні події та новини столиці України.',
+        'items': [
+            'У Києві продовжується розвиток міської інфраструктури.',
+            'У столиці проводяться роботи з благоустрою парків.',
+            'Міські заклади культури організовують нові заходи.',
+            'У Києві оновлюють громадські простори.'
+        ]
+    })
+
+
+# Керівництво міста
+def management(request):
+    return render(request, 'main/city_section.html', {
+        'title': 'Керівництво міста',
+        'heading': 'Керівництво Києва',
+        'description': 'Органи управління та керівництво столиці.',
+        'items': [
+            'Київський міський голова — Віталій Кличко.',
+            'Київська міська державна адміністрація.',
+            'Київська міська рада.',
+            'Районні державні адміністрації міста Києва.'
+        ]
+    })
+
+
+# Факти про місто
+def facts(request):
+    return render(request, 'main/city_section.html', {
+        'title': 'Факти про місто',
+        'heading': 'Цікаві факти про Київ',
+        'description': 'Київ — столиця та одне з найстаріших міст України.',
+        'items': [
+            'Київ розташований на берегах річки Дніпро.',
+            'Місто є столицею України.',
+            'Київ вважається одним із найдавніших міст Східної Європи.',
+            'Символом Києва є каштан.',
+            'У місті знаходиться Києво-Печерська лавра.',
+            'Київський метрополітен має три лінії.'
+        ]
+    })
+
+
+# Контактні телефони
+def contacts(request):
+    return render(request, 'main/city_section.html', {
+        'title': 'Контактні телефони',
+        'heading': 'Міські служби Києва',
+        'description': 'Контактні телефони екстрених та міських служб.',
+        'items': [
+            '101 — Пожежна служба.',
+            '102 — Поліція.',
+            '103 — Швидка медична допомога.',
+            '104 — Аварійна газова служба.',
+            '112 — Єдиний номер екстреної допомоги.',
+            '15-51 — Контактний центр міста Києва.'
+        ]
+    })
+
+
+# Загальна історія міста
+def history(request):
+    return render(request, 'main/city_section.html', {
+        'title': 'Історія Києва',
+        'heading': 'Історія міста Києва',
+        'description': (
+            'Київ — одне з найстаріших міст Східної Європи. '
+            'За легендою, його заснували три брати Кий, Щек, Хорив '
+            'та їхня сестра Либідь. '
+            'Місто стало важливим політичним, економічним '
+            'і культурним центром Київської Русі. '
+            'Сьогодні Київ є столицею незалежної України.'
+        ),
+        'items': [
+            'V–VI століття — період раннього розвитку поселення.',
+            '882 рік — Київ став центром Русі за князя Олега.',
+            '988 рік — хрещення Русі князем Володимиром.',
+            '1240 рік — монгольська навала на Київ.',
+            '1991 рік — Київ став столицею незалежної України.'
+        ]
+    })
+
+
+# Відомі мешканці міста
+def history_people(request):
+    return render(request, 'main/city_section.html', {
+        'title': 'Відомі мешканці',
+        'heading': 'Відомі люди Києва',
+        'description': 'Відомі особистості, життя яких пов’язане з Києвом.',
+        'items': [
+            'Тарас Шевченко — український поет і художник.',
+            'Михайло Грушевський — український історик та державний діяч.',
+            'Леся Українка — українська письменниця.',
+            'Микола Лисенко — український композитор.',
+            'Олександр Довженко — український кінорежисер.'
+        ]
+    })
+
+
+# Історичні фотографії
+def history_photos(request):
+    return render(request, 'main/history_photos.html')
 
 
 # Сторінка конкретного товару
@@ -58,10 +162,12 @@ def product_detail(request, product_id):
     })
 
 
+# Про нас
 def about(request):
     return render(request, 'main/about.html')
 
 
+# Пошук карток
 def search(request):
     title = request.GET.get('title', '').strip()
 
@@ -74,6 +180,7 @@ def search(request):
     return render(request, 'main/not_found.html')
 
 
+# Реєстрація
 def register(request):
     if request.method == 'GET':
         return render(request, 'main/register.html')
@@ -84,6 +191,7 @@ def register(request):
     )
 
 
+# Отримання даних реєстрації
 @require_POST
 def register_data(request):
     try:
@@ -124,6 +232,7 @@ def register_data(request):
         }, status=400)
 
 
+# Створення картки
 def create_card(request):
     if request.method == 'POST':
         form = CardForm(request.POST)

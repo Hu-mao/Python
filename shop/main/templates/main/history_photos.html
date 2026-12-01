@@ -1,0 +1,104 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+Історичні фотографії Києва
+{% endblock %}
+
+{% block heading %}
+Історичні фотографії Києва
+{% endblock %}
+
+{% block text %}
+Фотографії, присвячені історії столиці України.
+{% endblock %}
+
+{% block content %}
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <img src="https://placehold.co/600x400?text=Old+Kyiv"
+                 class="card-img-top"
+                 alt="Старий Київ">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Старий Київ
+                </h5>
+
+                <p class="card-text">
+                    Історичний вигляд вулиць та будівель Києва.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <img src="https://placehold.co/600x400?text=Kyiv+Architecture"
+                 class="card-img-top"
+                 alt="Архітектура Києва">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Архітектура міста
+                </h5>
+
+                <p class="card-text">
+                    Історичні будівлі та архітектурні пам'ятки.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm h-100">
+
+            <img src="https://placehold.co/600x400?text=Old+Dnipro"
+                 class="card-img-top"
+                 alt="Дніпро">
+
+            <div class="card-body">
+
+                <h5 class="card-title">
+                    Річка Дніпро
+                </h5>
+
+                <p class="card-text">
+                    Історичні краєвиди Дніпра та Києва.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="mt-4">
+
+    <a href="{% url 'history' %}" class="btn btn-primary">
+        Повернутися до історії
+    </a>
+
+</div>
+
+{% endblock %}
