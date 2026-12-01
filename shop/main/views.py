@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-
+from datetime import date, timedelta
 from .forms import CardForm
 from .models import Card
 from .user_service import UserService
@@ -245,4 +245,153 @@ def create_card(request):
 
     return render(request, 'main/create_card.html', {
         'form': form
+    })
+# Завдання 1. Вхід на сайт
+
+def login_view(request):
+    message = ''
+    access_level = ''
+
+    if request.method == 'POST':
+        username = request.POST.get('username', '').strip()
+        password = request.POST.get('password', '')
+
+        users = {
+            'admin': {
+                'password': 'admin123',
+                'role': 'Адміністратор'
+            },
+            'user': {
+                'password': 'user123',
+                'role': 'Користувач'
+            }
+        }
+
+        account = users.get(username)
+
+        if account and account['password'] == password:
+            message = f'Вітаємо, {username}!'
+            access_level = account['role']
+        else:
+            message = 'Неправильний логін або пароль.'
+
+    return render(request, 'main/login.html', {
+        'message': message,
+        'access_level': access_level
+    })
+
+
+# Завдання 2. Калькулятор трьох чисел
+
+def calculator(request):
+    result = None
+    error = ''
+
+    if request.method == 'POST':
+        try:
+            numbers = [
+                float(request.POST.get('number1')),
+                float(request.POST.get('number2')),
+                float(request.POST.get('number3'))
+            ]
+
+            operation = request.POST.get('operation')
+
+            if operation == 'min':
+                result = min(numbers)
+
+            elif operation == 'max':
+                result = max(numbers)
+
+            elif operation == 'average':
+                result = sum(numbers) / 3
+
+            else:
+                error = 'Оберіть операцію.'
+
+        except (ValueError, TypeError):
+            error = 'Введіть три правильні числа.'
+
+    return render(request, 'main/calculator.html', {
+        'result': result,
+        'error': error
+    })
+
+
+# Завдання 3. Реєстрація в інтернет-магазині
+
+def shop_registration(request):
+    data = None
+
+    if request.method == 'POST':
+        data = {
+            'first_name': request.POST.get('first_name', '').strip(),
+            'last_name': request.POST.get('last_name', '').strip(),
+            'age': request.POST.get('age', ''),
+            'email': request.POST.get('email', '').strip(),
+            'gender': request.POST.get('gender', ''),
+            'address': request.POST.get('address', '').strip(),
+            'newsletter': request.POST.get('newsletter') == 'on'
+        }
+
+        if not all([
+            data['first_name'],
+            data['last_name'],
+            data['age'],
+            data['email'],
+            data['gender'],
+            data['address']
+        ]):
+            data = None
+
+    return render(request, 'main/shop_registration.html', {
+        'data': data
+    })
+
+
+# Завдання 4. День програміста
+
+def programmer_day(request):
+    result = None
+    error = ''
+
+    if request.method == 'POST':
+        try:
+            year = int(request.POST.get('year'))
+
+            if year < 1 or year > 9999:
+                raise ValueError
+
+            first_day = date(year, 1, 1)
+            programmer_date = first_day + timedelta(days=255)
+
+            weekdays = [
+                'понеділок',
+                'вівторок',
+                'середа',
+                'четвер',
+                'п’ятниця',
+                'субота',
+                'неділя'
+            ]
+
+            months = [
+                'січня', 'лютого', 'березня',
+                'квітня', 'травня', 'червня',
+                'липня', 'серпня', 'вересня',
+                'жовтня', 'листопада', 'грудня'
+            ]
+
+            result = (
+                f"{programmer_date.day} "
+                f"{months[programmer_date.month - 1]} "
+                f"({weekdays[programmer_date.weekday()]})"
+            )
+
+        except (ValueError, TypeError):
+            error = 'Введіть правильний рік від 1 до 9999.'
+
+    return render(request, 'main/programmer_day.html', {
+        'result': result,
+        'error': error
     })

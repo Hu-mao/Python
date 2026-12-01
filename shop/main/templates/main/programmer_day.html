@@ -1,0 +1,83 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+День програміста
+{% endblock %}
+
+{% block text %}
+День програміста
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-center mb-4">
+                    Визначення Дня програміста
+                </h3>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Введіть рік
+                        </label>
+
+                        <input type="number"
+                               name="year"
+                               class="form-control"
+                               min="1"
+                               max="9999"
+                               placeholder="Наприклад, 2021"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Визначити дату
+
+                    </button>
+
+                </form>
+
+                {% if result %}
+
+                    <div class="alert alert-success mt-4">
+
+                        <h5 class="mb-0">
+                            День програміста:
+                            {{ result }}
+                        </h5>
+
+                    </div>
+
+                {% endif %}
+
+                {% if error %}
+
+                    <div class="alert alert-danger mt-4">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

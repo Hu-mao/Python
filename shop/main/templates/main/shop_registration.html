@@ -1,0 +1,221 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+Реєстрація покупця
+{% endblock %}
+
+{% block text %}
+Реєстрація в інтернет-магазині
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-center mb-4">
+                    Реєстраційна форма
+                </h3>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Ім'я
+                        </label>
+
+                        <input type="text"
+                               name="first_name"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Прізвище
+                        </label>
+
+                        <input type="text"
+                               name="last_name"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Вік
+                        </label>
+
+                        <input type="number"
+                               name="age"
+                               class="form-control"
+                               min="1"
+                               max="120"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Стать
+                        </label>
+
+                        <select name="gender"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Оберіть стать
+                            </option>
+
+                            <option value="Чоловіча">
+                                Чоловіча
+                            </option>
+
+                            <option value="Жіноча">
+                                Жіноча
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Адреса доставки
+                        </label>
+
+                        <textarea name="address"
+                                  class="form-control"
+                                  rows="3"
+                                  required></textarea>
+
+                    </div>
+
+                    <div class="form-check mb-4">
+
+                        <input class="form-check-input"
+                               type="checkbox"
+                               name="newsletter"
+                               id="newsletter">
+
+                        <label class="form-check-label"
+                               for="newsletter">
+
+                            Бажаєте підписатися на новини
+                            нашого інтернет-магазину?
+
+                        </label>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Зареєструватися
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% if data %}
+
+            <div class="card shadow mt-4">
+
+                <div class="card-body">
+
+                    <h3 class="text-success mb-4">
+                        Реєстрація успішна!
+                    </h3>
+
+                    <h5>Інформація про покупця:</h5>
+
+                    <table class="table table-bordered mt-3">
+
+                        <tr>
+                            <th>Ім'я</th>
+                            <td>{{ data.first_name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Прізвище</th>
+                            <td>{{ data.last_name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Вік</th>
+                            <td>{{ data.age }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ data.email }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Стать</th>
+                            <td>{{ data.gender }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Адреса доставки</th>
+                            <td>{{ data.address }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Підписка на новини</th>
+
+                            <td>
+                                {% if data.newsletter %}
+                                    Так
+                                {% else %}
+                                    Ні
+                                {% endif %}
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

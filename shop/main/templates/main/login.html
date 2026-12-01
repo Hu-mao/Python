@@ -1,0 +1,108 @@
+{% extends 'main/layout.html' %}
+
+{% block title %}
+Вхід на сайт
+{% endblock %}
+
+{% block text %}
+Вхід на сайт
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow">
+
+            <div class="card-body p-4">
+
+                <h3 class="text-center mb-4">
+                    Авторизація
+                </h3>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Логін
+                        </label>
+
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Пароль
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+
+                        Увійти
+
+                    </button>
+
+                </form>
+
+                {% if message %}
+
+                    <div class="alert
+                        {% if access_level %}
+                            alert-success
+                        {% else %}
+                            alert-danger
+                        {% endif %}
+                        mt-4">
+
+                        <h5>{{ message }}</h5>
+
+                        {% if access_level %}
+
+                            <p class="mb-0">
+                                Рівень доступу: {{ access_level }}
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="mt-3 text-muted">
+
+                    <p class="mb-1">
+                        Адміністратор: admin / admin123
+                    </p>
+
+                    <p>
+                        Користувач: user / user123
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
