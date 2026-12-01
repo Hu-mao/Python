@@ -1,0 +1,68 @@
+
+{% extends 'cv/layout.html' %}
+
+{% block title %}
+CV — {{ first_name }} {{ last_name }}
+{% endblock %}
+
+{% block content %}
+
+<!-- Особиста інформація -->
+<div class="card cv-card mb-4">
+    <div class="card-body p-4 p-md-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-4 text-center mb-4 mb-md-0">
+                <img src="{{ photo }}"
+                     alt="Моє фото"
+                     class="profile-photo">
+            </div>
+
+            <div class="col-md-8 text-center text-md-start">
+
+                <h1 class="fw-bold">
+                    {{ first_name }} {{ last_name }}
+                </h1>
+
+                <h4 class="text-primary mb-3">
+                    Junior Python Developer
+                </h4>
+
+                <p class="text-muted mb-2">
+                    <strong>Місто:</strong> {{ city }}
+                </p>
+
+                <p class="text-muted mb-2">
+                    <strong>Email:</strong> {{ email }}
+                </p>
+
+                <p class="text-muted mb-0">
+                    <strong>Телефон:</strong> {{ phone }}
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Про себе -->
+<div class="card cv-card mb-4" id="about">
+    <div class="card-body p-4">
+
+        <h3 class="section-title">Про себе</h3>
+
+        <p>{{ about }}</p>
+
+        <h5 class="fw-bold mt-4">Особисті якості</h5>
+
+        <ul>
+            {% for quality in qualities %}
+                <li>{{ quality }}</li>
+            {% endfor %}
+        </ul>
+
+        <
