@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Видалення контакту</title>
+</head>
+<body>
+    <h1>Видалити контакт?</h1>
+
+    <p>
+        Ви дійсно хочете видалити
+        {{ contact.first_name }} {{ contact.last_name }}?
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Так, видалити</button>
+    </form>
+
+    <a href="{% url 'contact_list' %}">Скасувати</a>
+</body>
+</html>

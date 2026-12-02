@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Телефонна книга</title>
+</head>
+<body>
+    <h1>Телефонна книга</h1>
+
+    <a href="{% url 'contact_create' %}">Додати контакт</a>
+
+    <form method="get">
+        <input type="text" name="q" placeholder="Ім'я або прізвище"
+               value="{{ query }}">
+        <button type="submit">Пошук</button>
+        <a href="{% url 'contact_list' %}">Скинути</a>
+    </form>
+
+    <hr>
+
+    {% for contact in contacts %}
+        <div>
+            <h3>{{ contact.first_name }} {{ contact.last_name }}</h3>
+
+            <p>Email: {{ contact.email }}</p>
+            <p>Телефон: {{ contact.phone }}</p>
+            <p>Примітки: {{ contact.notes }}</p>
+
+            <a href="{% url 'contact_edit' contact.pk %}">Редагувати</a>
+            <a href="{% url 'contact_delete' contact.pk %}">Видалити</a>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Контактів не знайдено.</p>
+    {% endfor %}
+</body>
+</html>
