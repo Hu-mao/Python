@@ -1,0 +1,38 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Книги{% endblock %}
+
+{% block content %}
+
+<h2>Список книг</h2>
+
+<a href="{% url 'book_list' %}?mode=all">Усі книги</a> |
+<a href="{% url 'book_list' %}?mode=available">Книги у наявності</a>
+
+<hr>
+
+{% for book in books %}
+    <div>
+        <h3>
+            <a href="{% url 'book_detail' book.pk %}">
+                {{ book.title }}
+            </a>
+        </h3>
+
+        <p>Автор: {{ book.author }}</p>
+        <p>Рік: {{ book.publication_year }}</p>
+        <p>Стиль: {{ book.genre }}</p>
+
+        {% if book.is_available %}
+            <p>Статус: У наявності</p>
+        {% else %}
+            <p>Статус: Видана читачеві</p>
+        {% endif %}
+    </div>
+
+    <hr>
+{% empty %}
+    <p>Книг не знайдено.</p>
+{% endfor %}
+
+{% endblock %}

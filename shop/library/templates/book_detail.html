@@ -1,0 +1,29 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Інформація про книгу{% endblock %}
+
+{% block content %}
+
+<h2>{{ book.title }}</h2>
+
+<p>Автор: {{ book.author }}</p>
+<p>Рік видання: {{ book.publication_year }}</p>
+<p>Стиль: {{ book.genre }}</p>
+<p>Видавництво: {{ book.publisher }}</p>
+
+{% if book.is_available %}
+    <p>Книга є у наявності.</p>
+{% else %}
+    <p>Книга видана читачеві.</p>
+{% endif %}
+
+{% for loan in book.loans.all %}
+    {% if not loan.return_date %}
+        <p>Читач: {{ loan.reader }}</p>
+        <p>Дата видачі: {{ loan.issue_date }}</p>
+    {% endif %}
+{% endfor %}
+
+<a href="{% url 'book_list' %}">Назад</a>
+
+{% endblock %}

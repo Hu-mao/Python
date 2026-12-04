@@ -1,0 +1,33 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Інформація про читача{% endblock %}
+
+{% block content %}
+
+<h2>{{ reader.first_name }} {{ reader.last_name }}</h2>
+
+<p>Телефон: {{ reader.phone }}</p>
+<p>Email: {{ reader.email }}</p>
+<p>Дата запису: {{ reader.registration_date }}</p>
+
+<h3>Книги читача</h3>
+
+{% for loan in loans %}
+    <div>
+        <p>Книга: {{ loan.book.title }}</p>
+        <p>Дата видачі: {{ loan.issue_date }}</p>
+
+        {% if loan.return_date %}
+            <p>Дата повернення: {{ loan.return_date }}</p>
+        {% else %}
+            <p>Статус: Ще не повернута</p>
+        {% endif %}
+    </div>
+    <hr>
+{% empty %}
+    <p>Читач ще не брав книг.</p>
+{% endfor %}
+
+<a href="{% url 'reader_list' %}">Назад</a>
+
+{% endblock %}

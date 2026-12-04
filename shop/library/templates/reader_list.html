@@ -1,0 +1,26 @@
+{% extends 'library/base.html' %}
+
+{% block title %}Читачі{% endblock %}
+
+{% block content %}
+
+<h2>Список читачів</h2>
+
+{% for reader in readers %}
+    <div>
+        <h3>
+            <a href="{% url 'reader_detail' reader.pk %}">
+                {{ reader.first_name }} {{ reader.last_name }}
+            </a>
+        </h3>
+
+        <p>Телефон: {{ reader.phone }}</p>
+        <p>Email: {{ reader.email }}</p>
+    </div>
+
+    <hr>
+{% empty %}
+    <p>Читачів немає.</p>
+{% endfor %}
+
+{% endblock %}
