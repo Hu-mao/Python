@@ -1,0 +1,43 @@
+{% extends 'countries/base.html' %}
+
+{% block title %}Інформація про країну{% endblock %}
+
+{% block content %}
+{% if error %}
+    <p>{{ error }}</p>
+{% else %}
+    <h1>{{ country.name.common }}</h1>
+
+    <img src="{{ country.flags.png }}" alt="Прапор">
+
+    <p><b>Офіційна назва:</b> {{ country.name.official }}</p>
+    <p><b>Регіон:</b> {{ country.region }}</p>
+    <p><b>Підрегіон:</b> {{ country.subregion }}</p>
+    <p><b>Населення:</b> {{ country.population }}</p>
+    <p><b>Площа:</b> {{ country.area }} км²</p>
+
+    <h3>Столиця</h3>
+
+    {% if country.capital %}
+        {% with capital_name=country.capital.0 %}
+            <a href="{% url 'capital_detail' capital_name %}">
+                {{ capital_name }}
+            </a>
+        {% endwith %}
+    {% else %}
+        <p>Столиця відсутня.</p>
+    {% endif %}
+
+    <h3>Мови</h3>
+    {% for code, language in country.languages.items %}
+        <p>{{ language }}</p>
+    {% endfor %}
+
+    <h3>Валюти</h3>
+    {% for code, currency in country.currencies.items %}
+        <p>{{ currency.name }} ({{ currency.symbol }})</p>
+    {% endfor %}
+{% endif %}
+
+<a href="{% url 'countries_list' %}">Назад до країн</a>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'countries/base.html' %}
+
+{% block title %}Регіони{% endblock %}
+
+{% block content %}
+<h1>Регіони світу</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% for region in regions %}
+    <div class="item">
+        <a href="{% url 'region_detail' region %}">
+            {{ region }}
+        </a>
+    </div>
+{% empty %}
+    <p>Регіонів не знайдено.</p>
+{% endfor %}
+{% endblock %}

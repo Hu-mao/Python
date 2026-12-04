@@ -8,6 +8,7 @@ urlpatterns = [
     path('', include('main.urls')),
     path('cv/', include('main.cv_urls')),
     path('contacts/', include('contacts.urls')),
+    path('countries/', include('countries.urls')),
 ]
 
 urlpatterns += static(

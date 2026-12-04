@@ -1,0 +1,25 @@
+{% extends 'countries/base.html' %}
+
+{% block title %}Регіон {{ region }}{% endblock %}
+
+{% block content %}
+<h1>Регіон: {{ region }}</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% for country in countries %}
+    <div class="item">
+        <img src="{{ country.flags.png }}" width="50" alt="Прапор">
+
+        <a href="{% url 'country_detail' country.cca3 %}">
+            {{ country.name.common }}
+        </a>
+    </div>
+{% empty %}
+    <p>Країн не знайдено.</p>
+{% endfor %}
+
+<a href="{% url 'regions_list' %}">Назад до регіонів</a>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'countries/base.html' %}
+
+{% block title %}Пошук за мовою{% endblock %}
+
+{% block content %}
+<h1>Пошук країн за мовою</h1>
+
+<form method="get">
+    <input
+        type="text"
+        name="language"
+        placeholder="Наприклад: spanish, german"
+        value="{{ language }}"
+    >
+
+    <button type="submit">Знайти</button>
+</form>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% if language %}
+    <h2>Країни, де використовують мову: {{ language }}</h2>
+
+    {% for country in countries %}
+        <div class="item">
+            <img src="{{ country.flags.png }}" width="50" alt="Прапор">
+
+            <a href="{% url 'country_detail' country.cca3 %}">
+                {{ country.name.common }}
+            </a>
+        </div>
+    {% empty %}
+        <p>Країн не знайдено.</p>
+    {% endfor %}
+{% endif %}
+{% endblock %}

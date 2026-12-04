@@ -1,0 +1,38 @@
+{% extends 'countries/base.html' %}
+
+{% block title %}Столиця {{ capital }}{% endblock %}
+
+{% block content %}
+<h1>Інформація про столицю: {{ capital }}</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% endif %}
+
+{% for country in countries %}
+    <div class="item">
+        <h2>{{ capital }}</h2>
+
+        <p><b>Країна:</b> {{ country.name.common }}</p>
+        <p><b>Офіційна назва країни:</b> {{ country.name.official }}</p>
+        <p><b>Регіон:</b> {{ country.region }}</p>
+        <p><b>Населення країни:</b> {{ country.population }}</p>
+
+        {% if country.capitalInfo.latlng %}
+            <p>
+                <b>Координати столиці:</b>
+                {{ country.capitalInfo.latlng.0 }},
+                {{ country.capitalInfo.latlng.1 }}
+            </p>
+        {% endif %}
+
+        <a href="{% url 'country_detail' country.cca3 %}">
+            Інформація про країну
+        </a>
+    </div>
+{% empty %}
+    <p>Інформацію не знайдено.</p>
+{% endfor %}
+
+<a href="{% url 'countries_list' %}">Назад до країн</a>
+{% endblock %}
